@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English to Hindi Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">अ</span>
+        <div>
+          <h1>English &rarr; Hindi Translator</h1>
+          <p class="subtitle">Type an English message to translate it instantly into Hindi</p>
+        </div>
+      </div>
+      <div class="status-pill" id="status-pill" title="Backend model status">
+        <span class="status-dot"></span>
+        <span id="status-text">Checking model...</span>
+      </div>
+    </header>
+
+    <main class="translator-grid">
+      <!-- English Input Panel -->
+      <section class="card input-card" aria-labelledby="english-label">
+        <div class="card-header">
+          <div class="lang-tag">
+            <span class="lang-code">EN</span>
+            <label id="english-label" for="english-input">English Message</label>
+          </div>
+          <div class="header-actions">
+            <label class="toggle-label" title="Automatically translate shortly after you pause typing">
+              <input type="checkbox" id="auto-translate-toggle" checked />
+              <span>Auto-translate</span>
+            </label>
+            <button type="button" class="ghost-btn" id="clear-btn" aria-label="Clear English text">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="english-input"
+          class="message-area"
+          placeholder="Type or paste your English message here...&#10;Example: Hello, how are you doing today?"
+          maxlength="5000"
+          rows="7"
+          autofocus
+        ></textarea>
+
+        <div class="samples-bar" aria-label="Sample English phrases">
+          <span class="samples-title">Try:</span>
+          <button type="button" class="sample-chip" data-text="Hello, how are you today?">Greeting</button>
+          <button type="button" class="sample-chip" data-text="Please send me the details when you have a moment.">Request</button>
+          <button type="button" class="sample-chip" data-text="Where is the nearest metro station?">Directions</button>
+          <button type="button" class="sample-chip" data-text="Thank you so much for your help! Have a wonderful day.">Thanks</button>
+        </div>
+
+        <div class="card-footer">
+          <span class="char-count" id="char-count">0 / 5000</span>
+          <div class="footer-right">
+            <span class="shortcut-hint">Ctrl + Enter</span>
+            <button type="button" class="primary-btn" id="translate-btn">
+              <span class="btn-label">Translate to Hindi</span>
+              <span class="spinner" id="btn-spinner" hidden></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hindi Output Panel -->
+      <section class="card output-card" aria-labelledby="hindi-label">
+        <div class="card-header">
+          <div class="lang-tag hindi-tag">
+            <span class="lang-code">HI</span>
+            <span id="hindi-label">Hindi Translation (हिन्दी)</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="ghost-btn" id="speak-btn" disabled title="Listen to Hindi pronunciation">
+              Listen
+            </button>
+            <button type="button" class="ghost-btn" id="copy-btn" disabled title="Copy Hindi translation">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="output-area" id="hindi-output" aria-live="polite">
+          <span class="placeholder-text">Your Hindi translation will appear here...</span>
+        </div>
+
+        <div class="romanized-box" id="romanized-box" hidden>
+          <div class="romanized-header">
+            <span>Pronunciation (Hinglish)</span>
+          </div>
+          <p class="romanized-text" id="romanized-output"></p>
+        </div>
+
+        <div class="card-footer output-footer">
+          <span class="timing-info" id="timing-info">Ready</span>
+          <label class="toggle-label">
+            <input type="checkbox" id="romanized-toggle" checked />
+            <span>Show pronunciation</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="history-header">
+        <h2 id="history-heading">Recent Translations</h2>
+        <button type="button" class="ghost-btn" id="clear-history-btn" hidden>Clear History</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <p class="empty-history" id="empty-history">No translations yet. Type an English message above to get started.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
