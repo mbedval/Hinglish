@@ -1,4 +1,4 @@
-"""Convenience launcher for the English-to-Hindi translator web app."""
+"""Convenience launcher for the English-to-Hindi & Indian Script web app."""
 
 import os
 import uvicorn

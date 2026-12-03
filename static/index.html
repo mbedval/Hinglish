@@ -7,30 +7,66 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="/static/brand-styles.css" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
-<body>
+<body class="theme-translator">
   <div class="page-shell">
-    <header class="topbar">
+    <header class="topbar header-card">
       <div class="brand">
-        <span class="brand-badge" aria-hidden="true">अ</span>
+        <span class="brand-badge brand-box-instagram" aria-hidden="true">अ</span>
         <div>
-          <h1>English &rarr; Hindi Translator</h1>
-          <p class="subtitle">Type an English message to translate it instantly into Hindi</p>
+          <h1><span class="brand-text-instagram">English &rarr; Hindi</span> &amp; <span class="brand-text-tiktok">Script Studio</span></h1>
+          <p class="subtitle">Translate English to Hindi or convert English-written text into Indian scripts</p>
         </div>
       </div>
-      <div class="status-pill" id="status-pill" title="Backend model status">
+      <div class="status-pill runtime-badge" id="status-pill" title="Backend model status">
         <span class="status-dot"></span>
         <span id="status-text">Checking model...</span>
       </div>
     </header>
 
-    <main class="translator-grid">
+    <nav class="top-nav-bar" aria-label="Workspace navigation">
+      <div class="tab-bar top-nav-tabs" role="tablist" aria-label="Translation and script conversion modes">
+        <button
+          type="button"
+          class="tab-btn nav-tab tab-translator active"
+          id="tab-translator"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-translator"
+          data-tab="translator"
+        >
+          <span class="tab-icon tab-icon-accent" aria-hidden="true">अ</span>
+          <span>English to Hindi Translator</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn nav-tab tab-converter"
+          id="tab-converter"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-converter"
+          data-tab="converter"
+        >
+          <span class="tab-icon tab-icon-cyan" aria-hidden="true">क</span>
+          <span>English Text to Indian Script Converter</span>
+        </button>
+      </div>
+      <div class="theme-indicator-pill" id="theme-indicator-pill">
+        <span class="theme-dot"></span>
+        <span id="theme-indicator-text">Translator Theme &bull; Magenta</span>
+      </div>
+    </nav>
+
+    <main>
+      <div class="tab-panel" id="panel-translator" role="tabpanel" aria-labelledby="tab-translator">
+        <div class="translator-grid">
       <!-- English Input Panel -->
-      <section class="card input-card" aria-labelledby="english-label">
+      <section class="card input-card control-group-card group-purple" aria-labelledby="english-label">
         <div class="card-header">
           <div class="lang-tag">
             <span class="lang-code">EN</span>
@@ -77,7 +113,7 @@
       </section>
 
       <!-- Hindi Output Panel -->
-      <section class="card output-card" aria-labelledby="hindi-label">
+      <section class="card output-card control-group-card group-pink" aria-labelledby="hindi-label">
         <div class="card-header">
           <div class="lang-tag hindi-tag">
             <span class="lang-code">HI</span>
@@ -112,21 +148,125 @@
           </label>
         </div>
       </section>
+        </div>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+        <section class="history-section" aria-labelledby="history-heading">
+          <div class="history-header">
+            <h2 id="history-heading">Recent Translations</h2>
+            <button type="button" class="ghost-btn" id="clear-history-btn" hidden>Clear History</button>
+          </div>
+          <div class="history-list" id="history-list">
+            <p class="empty-history" id="empty-history">No translations yet. Type an English message above to get started.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab 2: English Script (Hinglish / Gujlish) to Indian Script Converter -->
+      <div class="tab-panel" id="panel-converter" role="tabpanel" aria-labelledby="tab-converter" hidden>
+        <section class="transliterator-section" id="hinglish-section" aria-labelledby="hinglish-heading">
+      <div class="section-header control-group-card group-cyan">
+        <div class="section-title-group">
+          <span class="section-badge brand-box-spotify" id="hinglish-section-badge" aria-hidden="true">क</span>
+          <div>
+            <h2 id="hinglish-heading"><span class="brand-text-tiktok">English Text &rarr; Indian Script Converter</span></h2>
+            <p class="section-subtitle">
+              Write Hindi or Gujarati words using English letters and choose your target script
+            </p>
+          </div>
+        </div>
+        <div class="language-picker">
+          <label for="hinglish-lang-select" class="language-picker-label">Convert to:</label>
+          <select id="hinglish-lang-select" class="lang-select" aria-label="Target script language">
+            <option value="hi" selected>Hindi (हिन्दी)</option>
+            <option value="gu">Gujarati (ગુજરાતી)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="translator-grid">
+        <!-- English-Script Input Panel -->
+        <section class="card input-card control-group-card group-cyan" aria-labelledby="hinglish-input-label">
+          <div class="card-header">
+            <div class="lang-tag">
+              <span class="lang-code">EN SCRIPT</span>
+              <label id="hinglish-input-label" for="hinglish-input">English-Written Text (Hinglish)</label>
+            </div>
+            <div class="header-actions">
+              <label class="toggle-label" title="Automatically convert shortly after you pause typing">
+                <input type="checkbox" id="hinglish-auto-toggle" checked />
+                <span>Auto-convert</span>
+              </label>
+              <button type="button" class="ghost-btn" id="hinglish-clear-btn" aria-label="Clear text">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="hinglish-input"
+            class="message-area"
+            placeholder="Type Hindi words using English letters...&#10;Example: Namaste doston, aaj mausam bahut achha hai."
+            maxlength="5000"
+            rows="7"
+          ></textarea>
+
+          <div class="samples-bar" id="hinglish-samples-bar" aria-label="Sample phrases">
+            <span class="samples-title">Try:</span>
+            <button type="button" class="sample-chip hinglish-sample-chip" data-text="Namaste doston, aap kaise ho?">Greeting</button>
+            <button type="button" class="sample-chip hinglish-sample-chip" data-text="Mera naam Rahul hai aur main Bharat mein rehta hoon.">Intro</button>
+            <button type="button" class="sample-chip hinglish-sample-chip" data-text="Aaj mausam bahut achha hai, chalo chai peete hain.">Weather</button>
+            <button type="button" class="sample-chip hinglish-sample-chip" data-text="Shukriya bhai, aapka din shubh ho!">Thanks</button>
+          </div>
+
+          <div class="card-footer">
+            <span class="char-count" id="hinglish-char-count">0 / 5000</span>
+            <div class="footer-right">
+              <span class="shortcut-hint">Ctrl + Enter</span>
+              <button type="button" class="primary-btn indigo-btn" id="hinglish-convert-btn">
+                <span class="btn-label" id="hinglish-btn-label">Convert to Hindi Script</span>
+                <span class="spinner" id="hinglish-spinner" hidden></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Target Script Output Panel -->
+        <section class="card output-card control-group-card group-green" aria-labelledby="hinglish-output-label">
+          <div class="card-header">
+            <div class="lang-tag hindi-tag">
+              <span class="lang-code" id="hinglish-output-code">हिन्दी</span>
+              <span id="hinglish-output-label">Hindi Script (Devanagari)</span>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="ghost-btn" id="hinglish-speak-btn" disabled title="Listen to converted script">
+                Listen
+              </button>
+              <button type="button" class="ghost-btn" id="hinglish-copy-btn" disabled title="Copy converted script">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="output-area" id="hinglish-output" aria-live="polite">
+            <span class="placeholder-text">Your Hindi script (Devanagari) will appear here...</span>
+          </div>
+
+          <div class="card-footer output-footer">
+            <span class="timing-info" id="hinglish-timing-info">Ready</span>
+            <span class="script-hint" id="hinglish-script-hint">Phonetic Hinglish &rarr; देवनागरी</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="error-banner" id="hinglish-error-banner" role="alert" hidden></div>
+        </section>
+      </div>
     </main>
-
-    <div class="error-banner" id="error-banner" role="alert" hidden></div>
-
-    <section class="history-section" aria-labelledby="history-heading">
-      <div class="history-header">
-        <h2 id="history-heading">Recent Translations</h2>
-        <button type="button" class="ghost-btn" id="clear-history-btn" hidden>Clear History</button>
-      </div>
-      <div class="history-list" id="history-list">
-        <p class="empty-history" id="empty-history">No translations yet. Type an English message above to get started.</p>
-      </div>
-    </section>
   </div>
 
+  <script src="/static/brand-styles.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

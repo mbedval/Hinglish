@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Brand & Social Text Style Sheet Library (brand-styles.css)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Montserrat:wght@800;900&family=Fira+Code:wght@600&family=Playfair+Display:ital,wght@1,700&family=Orbitron:wght@700;900&display=swap');
+
+:root {
+  /* Brand Color Definitions */
+  --brand-instagram-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  --brand-tumblr-grad: linear-gradient(135deg, #001935 0%, #004b6e 50%, #36465d 100%);
+  --brand-facebook-grad: linear-gradient(135deg, #1877f2 0%, #0054c2 60%, #4267b2 100%);
+  --brand-shorts-grad: linear-gradient(135deg, #ff0000 0%, #cc0000 50%, #ff4e45 100%);
+  --brand-tiktok-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 30%, #ff0050 100%);
+  --brand-discord-grad: linear-gradient(135deg, #5865f2 0%, #4752c4 60%, #57f287 100%);
+  --brand-spotify-grad: linear-gradient(135deg, #1db954 0%, #191414 100%);
+  --brand-cyberpunk-grad: linear-gradient(90deg, #ffee00 0%, #ff0055 50%, #00ffff 100%);
+  --brand-netflix-grad: linear-gradient(135deg, #e50914 0%, #b81d24 60%, #141414 100%);
+  --brand-twitch-grad: linear-gradient(135deg, #9146ff 0%, #6441a5 60%, #2a0845 100%);
+  --brand-snapchat-grad: linear-gradient(135deg, #fffc00 0%, #e0dc00 100%);
+  --brand-linkedin-grad: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+  --brand-threads-grad: linear-gradient(135deg, #000000 0%, #262626 50%, #1a1a1a 100%);
+}
+
+/* Base Classes */
+.brand-style {
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   OPTION 1: Text Gradient / Brand Colored Text (Mode: text)
+   -------------------------------------------------------------------------- */
+
+/* Standard Text Mode Selector */
+.brand-style[data-mode="text"],
+[class*="brand-text-"] {
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  font-weight: 800;
+}
+
+/* Presets - Option 1 (Text Mode) */
+.brand-style[data-brand="instagram"][data-mode="text"],
+.brand-text-instagram {
+  background: var(--brand-instagram-grad);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.brand-style[data-brand="tumblr"][data-mode="text"],
+.brand-text-tumblr {
+  background: var(--brand-tumblr-grad);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.brand-style[data-brand="facebook"][data-mode="text"],
+.brand-text-facebook {
+  background: var(--brand-facebook-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.brand-style[data-brand="shorts"][data-mode="text"],
+.brand-text-shorts {
+  background: var(--brand-shorts-grad);
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  filter: drop-shadow(0 2px 8px rgba(255, 0, 0, 0.4));
+}
+
+.brand-style[data-brand="tiktok"][data-mode="text"],
+.brand-text-tiktok {
+  background: var(--brand-tiktok-grad);
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0px rgba(255, 0, 80, 0.3), -2px -2px 0px rgba(0, 242, 254, 0.3);
+}
+
+.brand-style[data-brand="discord"][data-mode="text"],
+.brand-text-discord {
+  background: var(--brand-discord-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+}
+
+.brand-style[data-brand="spotify"][data-mode="text"],
+.brand-text-spotify {
+  background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.brand-style[data-brand="cyberpunk"][data-mode="text"],
+.brand-text-cyberpunk {
+  background: var(--brand-cyberpunk-grad);
+  font-family: 'Orbitron', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.6));
+}
+
+.brand-style[data-brand="netflix"][data-mode="text"],
+.brand-text-netflix {
+  background: var(--brand-netflix-grad);
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brand-style[data-brand="twitch"][data-mode="text"],
+.brand-text-twitch {
+  background: linear-gradient(135deg, #a970ff 0%, #9146ff 100%);
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+}
+
+.brand-style[data-brand="snapchat"][data-mode="text"],
+.brand-text-snapchat {
+  background: linear-gradient(135deg, #fffc00 0%, #ffd700 100%);
+  font-family: 'Inter', system-ui, sans-serif;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.brand-style[data-brand="linkedin"][data-mode="text"],
+.brand-text-linkedin {
+  background: var(--brand-linkedin-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.brand-style[data-brand="threads"][data-mode="text"],
+.brand-text-threads {
+  background: linear-gradient(135deg, #ffffff 0%, #888888 100%);
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   OPTION 2: Container Mode / Background Gradient Element (Mode: container/box)
+   -------------------------------------------------------------------------- */
+
+.brand-style[data-mode="container"],
+.brand-style[data-mode="box"],
+[class*="brand-box-"] {
+  color: #ffffff !important;
+  padding: 0.6em 1.2em;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Hover dynamic lighting on box mode */
+.brand-style[data-mode="container"]:hover,
+.brand-style[data-mode="box"]:hover,
+[class*="brand-box-"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Presets - Option 2 (Container / Box Mode) */
+.brand-style[data-brand="instagram"][data-mode="container"],
+.brand-style[data-brand="instagram"][data-mode="box"],
+.brand-box-instagram {
+  background: var(--brand-instagram-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  box-shadow: 0 8px 25px rgba(220, 39, 67, 0.4);
+}
+
+.brand-style[data-brand="tumblr"][data-mode="container"],
+.brand-style[data-brand="tumblr"][data-mode="box"],
+.brand-box-tumblr {
+  background: var(--brand-tumblr-grad);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 25, 53, 0.5);
+}
+
+.brand-style[data-brand="facebook"][data-mode="container"],
+.brand-style[data-brand="facebook"][data-mode="box"],
+.brand-box-facebook {
+  background: var(--brand-facebook-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  box-shadow: 0 8px 25px rgba(24, 119, 242, 0.4);
+}
+
+.brand-style[data-brand="shorts"][data-mode="container"],
+.brand-style[data-brand="shorts"][data-mode="box"],
+.brand-box-shorts {
+  background: var(--brand-shorts-grad);
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  border-radius: 6px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
+}
+
+.brand-style[data-brand="tiktok"][data-mode="container"],
+.brand-style[data-brand="tiktok"][data-mode="box"],
+.brand-box-tiktok {
+  background: #000000;
+  font-family: 'Montserrat', sans-serif;
+  border: 2px solid #ff0050;
+  box-shadow: -4px 0 15px rgba(0, 242, 254, 0.4), 4px 0 15px rgba(255, 0, 80, 0.4);
+}
+
+.brand-style[data-brand="discord"][data-mode="container"],
+.brand-style[data-brand="discord"][data-mode="box"],
+.brand-box-discord {
+  background: var(--brand-discord-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(88, 101, 242, 0.4);
+}
+
+.brand-style[data-brand="spotify"][data-mode="container"],
+.brand-style[data-brand="spotify"][data-mode="box"],
+.brand-box-spotify {
+  background: var(--brand-spotify-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  border-radius: 50px;
+  padding: 0.6em 1.6em;
+  box-shadow: 0 8px 25px rgba(29, 185, 84, 0.4);
+}
+
+.brand-style[data-brand="cyberpunk"][data-mode="container"],
+.brand-style[data-brand="cyberpunk"][data-mode="box"],
+.brand-box-cyberpunk {
+  background: #0d0f18;
+  color: #ff303c !important;
+  font-family: 'Orbitron', monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-left: 4px solid #ffee00;
+  border-right: 4px solid #ff0055;
+  box-shadow: 0 0 20px rgba(255, 48, 60, 0.4);
+  letter-spacing: 0.08em;
+}
+
+.brand-style[data-brand="netflix"][data-mode="container"],
+.brand-style[data-brand="netflix"][data-mode="box"],
+.brand-box-netflix {
+  background: var(--brand-netflix-grad);
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  border-radius: 4px;
+  box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+}
+
+.brand-style[data-brand="twitch"][data-mode="container"],
+.brand-style[data-brand="twitch"][data-mode="box"],
+.brand-box-twitch {
+  background: var(--brand-twitch-grad);
+  font-family: 'Fira Code', monospace;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(145, 70, 255, 0.4);
+}
+
+.brand-style[data-brand="snapchat"][data-mode="container"],
+.brand-style[data-brand="snapchat"][data-mode="box"],
+.brand-box-snapchat {
+  background: var(--brand-snapchat-grad);
+  color: #000000 !important;
+  text-shadow: none;
+  font-family: 'Inter', system-ui, sans-serif;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(255, 252, 0, 0.4);
+}
+
+.brand-style[data-brand="linkedin"][data-mode="container"],
+.brand-style[data-brand="linkedin"][data-mode="box"],
+.brand-box-linkedin {
+  background: var(--brand-linkedin-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  border-radius: 6px;
+  box-shadow: 0 8px 25px rgba(10, 102, 194, 0.4);
+}
+
+.brand-style[data-brand="threads"][data-mode="container"],
+.brand-style[data-brand="threads"][data-mode="box"],
+.brand-box-threads {
+  background: var(--brand-threads-grad);
+  font-family: 'Inter', system-ui, sans-serif;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
