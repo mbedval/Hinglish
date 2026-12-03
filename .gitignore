@@ -1,0 +1,12 @@
+# Local Python environment and test cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded translation weights and tokenizer (recreated on first run)
+# Keep the model README and metadata tracked; only large runtime files are ignored.
+models/en_hi/model/
+models/en_hi/sentencepiece.model
+models/en_hi.argosmodel
